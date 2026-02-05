@@ -1,0 +1,17 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.post('/webhook', (req, res) => {
+    const phone = req.body.phone;
+    const checkoutUrl = req.body.abandoned_checkout_url;
+
+    if (phone && checkoutUrl) {
+        const waLink = `https://wa.me/${phone}?text=لقد تركت شيئاً في سلتك: ${checkoutUrl}`;
+        console.log('رابط واتساب:', waLink);
+    }
+
+    res.sendStatus(200);
+});
+
+app.listen(3000, () => console.log('السيرفر يعمل على المنفذ 3000'));
